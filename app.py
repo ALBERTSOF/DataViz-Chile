@@ -64,7 +64,10 @@ def grupo_edad(texto):
 def preparar_datos(df):
     columnas = ["nombre", "tipo", "edad", "genero", "estado", "esterilizado",
                 "vacunas", "region", "comuna", "url"]
-    df = df[columnas].copy()
+    df = df.reindex(columns=columnas).astype({"genero": "object"})
+    # Si a un aviso le falta un dato, lo dejamos como "Sin información"
+    df = df.fillna({"tipo": "Sin información", "genero": "Sin información",
+                    "region": "Sin información", "comuna": "Sin información"})
     df["edad_anios"] = pd.to_numeric(df["edad"].apply(edad_en_anios))
     df["grupo_edad"] = df["edad"].apply(grupo_edad)
     df["genero"] = df["genero"].str.capitalize()
